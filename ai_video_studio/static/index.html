@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Video Studio — Những Điều Bí Ẩn & Doodle</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🎬</span>
+      <div>
+        <h1>AI Video <span class="gold">Studio</span></h1>
+        <p class="sub">Tối ưu giữ chân >70% cho @NhungDieuBiAnAI & @AncientUnknownsDoodle</p>
+      </div>
+    </div>
+
+    <div class="mode-tabs">
+      <button id="tabHistory" class="mode-btn active" data-mode="history_vn">
+        🏛️ @NhungDieuBiAnAI (Lịch Sử 9:16)
+      </button>
+      <button id="tabDoodle" class="mode-btn" data-mode="doodle_2d">
+        ✏️ @AncientUnknownsDoodle (Doodle 2D)
+      </button>
+    </div>
+
+    <div class="preset-wrap">
+      <select id="presetSelect">
+        <option value="">📂 Nạp kịch bản mẫu có sẵn...</option>
+        <option value="ho_citadel_vn">🏛️ Mẫu 1: Thành Nhà Hồ ghép đá 20 tấn (Tiếng Việt)</option>
+        <option value="tu_dai_khi_vn">🔔 Mẫu 2: An Nam Tứ Đại Khí biến mất (Tiếng Việt)</option>
+        <option value="flores_food_doodle_en">✏️ Mẫu 3: What Did Flores Hobbits Hunt? (Doodle EN)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT COLUMN: AI GENERATOR + SCENES -->
+    <section class="col-left">
+      <div class="card ai-card">
+        <div class="card-head">
+          <h2>✨ 1. Tạo Kịch Bản Chuẩn Thuật Toán Shorts</h2>
+          <a class="key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy Gemini API Key miễn phí ↗</a>
+        </div>
+        <div class="grid-ai">
+          <div>
+            <label>Chủ đề bí ẩn bạn muốn làm</label>
+            <input id="topicInput" type="text" placeholder="VD: Vì sao lăng mộ Thành Cát Tư Hãn đến nay vẫn chưa ai tìm thấy?" />
+          </div>
+          <div>
+            <label>Gemini API Key (tự lưu trên máy)</label>
+            <input id="apiKeyInput" type="password" placeholder="AIzaSy..." />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btnGenerateAI" class="btn btn-gold">✨ AI Tự Viết Kịch Bản + Tìm Ảnh Tư Liệu Thật</button>
+          <button id="btnCopyPrompt" class="btn btn-ghost" title="Copy lệnh chuẩn để dán vào ChatGPT/Claude nếu không dùng API Key">📋 Copy Prompt (ChatGPT/Claude)</button>
+          <button id="btnImportJson" class="btn btn-ghost">📥 Dán JSON kịch bản</button>
+        </div>
+        <div id="aiStatus" class="status-note hidden"></div>
+      </div>
+
+      <div class="card scenes-card">
+        <div class="card-head">
+          <div>
+            <h2>🎞️ 2. Phân Cảnh & Hình Ảnh Chuyển Động</h2>
+            <span id="estDuration" class="badge-dur">Ước tính: ~28 giây (Vùng vàng 24–35s)</span>
+          </div>
+          <div class="btn-row-inline">
+            <button id="btnAutoFetchAll" class="btn btn-outline">🖼️ Tự lấy ảnh tư liệu thật cho mọi cảnh</button>
+            <button id="btnAddScene" class="btn btn-ghost">+ Thêm cảnh</button>
+          </div>
+        </div>
+
+        <div id="scenesContainer" class="scenes-list"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: AUDIO, RENDER & YOUTUBE METADATA -->
+    <aside class="col-right">
+      <div class="card settings-card">
+        <h2>🎙️ 3. Giọng Đọc, Nhạc Nền & Chuyển Động</h2>
+
+        <div class="form-group">
+          <label>Giọng đọc AI (Chuẩn tự nhiên 24kHz)</label>
+          <select id="voiceSelect">
+            <option value="vi-VN-NamMinhNeural">🇻🇳 Nam Minh (Nam — Trầm ấm, kể chuyện lịch sử)</option>
+            <option value="vi-VN-HoaiMyNeural">🇻🇳 Hoài My (Nữ — Sắc nét, truyền cảm)</option>
+            <option value="en-US-AndrewNeural">🇺🇸 Andrew (Male — Calm Documentary Explainer)</option>
+            <option value="en-US-AriaNeural">🇺🇸 Aria (Female — Engaging Storyteller)</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Tốc độ đọc: <strong id="speedVal">+8%</strong></label>
+            <input id="speedInput" type="range" min="-5" max="20" value="8" />
+          </div>
+          <div class="form-group">
+            <label>Tỷ lệ khung hình</label>
+            <select id="aspectSelect">
+              <option value="9:16">📱 9:16 Dọc (Shorts 1080×1920)</option>
+              <option value="16:9">🖥️ 16:9 Ngang (YouTube 1920×1080)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bgm-row">
+          <label class="chk-label">
+            <input id="bgmCheck" type="checkbox" checked />
+            <span>🎵 Trộn nhạc nền Bí ẩn trầm ấm (100% không bản quyền)</span>
+          </label>
+          <div class="vol-wrap">
+            <span>Âm lượng nền:</span>
+            <input id="bgmVolInput" type="range" min="5" max="35" value="16" />
+          </div>
+        </div>
+
+        <button id="btnRender" class="btn btn-render">🎬 XUẤT VIDEO MP4 FULL HD (24 FPS)</button>
+
+        <div id="progressBox" class="progress-box hidden">
+          <div class="prog-top">
+            <span id="progText">Đang khởi tạo...</span>
+            <strong id="progPct">0%</strong>
+          </div>
+          <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+          <video id="videoPlayer" controls playsinline></video>
+          <div class="res-meta" id="resMeta"></div>
+          <div class="btn-row">
+            <button id="btnOpenFolder" class="btn btn-gold">📂 Mở Thư Mục Chứa File MP4</button>
+            <a id="btnDownloadMp4" class="btn btn-ghost" download>⬇️ Tải File</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card meta-card">
+        <h2>🚀 4. Bộ Đăng YouTube Chuẩn SEO</h2>
+
+        <div class="form-group">
+          <div class="lbl-row">
+            <label>Tiêu đề (Title)</label>
+            <button class="copy-btn" data-copy="metaTitle">Copy</button>
+          </div>
+          <input id="metaTitle" type="text" placeholder="Tiêu đề video kèm #Shorts..." />
+        </div>
+
+        <div class="form-group">
+          <div class="lbl-row">
+            <label>Mô tả & Hashtags (Description)</label>
+            <button class="copy-btn" data-copy="metaDesc">Copy</button>
+          </div>
+          <textarea id="metaDesc" rows="5" placeholder="Mô tả chuẩn chữ số + câu hỏi thảo luận + hashtags..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <div class="lbl-row">
+            <label>Thẻ Tags (<span id="tagCharCount">0</span>/500 ký tự)</label>
+            <button class="copy-btn" data-copy="metaTags">Copy</button>
+          </div>
+          <textarea id="metaTags" rows="3" placeholder="từ khóa 1, từ khóa 2..."></textarea>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- JSON IMPORT MODAL -->
+  <div id="jsonModal" class="modal hidden">
+    <div class="modal-box">
+      <h3>📥 Dán JSON kịch bản từ ChatGPT / Claude</h3>
+      <textarea id="jsonPasteArea" rows="10" placeholder='{"title": "...", "scenes": [...]}'></textarea>
+      <div class="btn-row">
+        <button id="btnConfirmJson" class="btn btn-gold">Nạp Kịch Bản</button>
+        <button id="btnCloseModal" class="btn btn-ghost">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
