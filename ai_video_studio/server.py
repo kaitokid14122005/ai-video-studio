@@ -34,6 +34,53 @@ JOBS = {}  # job_id -> {status, message, percent, result, error}
 # 1. BUILT-IN VIRAL PRESETS (Works immediately even without API key!)
 # =====================================================================
 PRESET_SCRIPTS = {
+    "vo_tac_thien_the_vang_vn": {
+        "mode": "history_vn",
+        "aspect": "9:16",
+        "voice": "vi-VN-NamMinhNeural",
+        "speed_pct": 12,
+        "slug": "Vo_Tac_Thien_The_Vang_Short",
+        "title": "Thẻ vàng trên đỉnh Tung Sơn: Võ Tắc Thiên đã lén xin tha tội lỗi gì ở tuổi 77? #Shorts",
+        "description": (
+            "Năm 1982, một người hái thuốc trên đỉnh núi Tung Sơn (Hà Nam) bất ngờ nhặt được tấm thẻ vàng ròng tinh khiết 96% "
+            "nhét sâu trong khe đá — di vật trên mặt đất duy nhất gắn liền với lễ nghi cá nhân của Võ Tắc Thiên, nay là bảo vật của Bảo tàng Hà Nam.\n\n"
+            "63 chữ Hán khắc trên vàng ghi rõ năm 700, ở tuổi 77, nữ hoàng đế sắt máu từng tự chế chữ 'Chiếu' (nhật nguyệt giữa trời) "
+            "lại lén sai đạo sĩ Hồ Siêu lên đỉnh núi thiêng cầu xin thần linh xóa bỏ tội lỗi cho mình. "
+            "Theo bạn, bà day dứt vì máu mủ đã đổ trên đường đoạt ngôi, hay chỉ làm nghi lễ Đạo giáo cầu trường thọ sau cơn bạo bệnh? Bình luận ngay nhé!\n\n"
+            "#VoTacThien #BiAnLichSu #KhaoCo #CoVatTrungHoa #LichSuTrungQuoc #Shorts"
+        ),
+        "tags": (
+            "võ tắc thiên, thẻ vàng võ tắc thiên, trừ tội kim giản, bí ẩn võ tắc thiên, nữ hoàng đế trung hoa, "
+            "bảo tàng hà nam, núi tung sơn, lịch sử trung quốc, khảo cổ học, những điều bí ẩn, giải mã lịch sử"
+        ),
+        "scenes": [
+            {
+                "hook": "THẺ VÀNG XIN THA TỘI CỦA VÕ TẮC THIÊN?",
+                "narration": "Năm 1982, một người hái thuốc trên đỉnh Tung Sơn bất ngờ nhặt được tấm thẻ vàng ròng nhét sâu trong khe đá: di vật trên mặt đất duy nhất của Võ Tắc Thiên.",
+                "wiki_query": "Chinese gold slip for absolving sin",
+            },
+            {
+                "hook": "",
+                "narration": "Lá vàng tinh khiết chín mươi sáu phần trăm khắc sáu mươi ba chữ Hán, ghi rõ năm bảy trăm, bà sai đạo sĩ lên đỉnh núi thiêng cầu thần linh xóa bỏ tội lỗi cho mình.",
+                "wiki_query": "Song Shan 01 (Song Mountain)",
+            },
+            {
+                "hook": "",
+                "narration": "Điều gây chấn động là suốt đời cầm quyền, nữ hoàng đế duy nhất Trung Hoa nổi tiếng sắt máu, dám thanh trừng cả hoàng tộc họ Lý mà chưa từng cúi đầu trước ai.",
+                "wiki_query": "唐后行從圖 (局部) - 武則天",
+            },
+            {
+                "hook": "",
+                "narration": "Ngay trên lá vàng vẫn khắc chữ Chiếu do bà tự chế, nghĩa là nhật nguyệt giữa trời, nhưng người tự ví mình ngang trăng sao ấy lại lén xin tha tội ở tuổi bảy mươi bảy.",
+                "wiki_query": "20210220 Wu Zetian Gold Strip, Henan Museum",
+            },
+            {
+                "hook": "",
+                "narration": "Giới sử học vẫn tranh luận: bà day dứt vì máu mủ đã đổ trên đường đoạt ngôi, hay chỉ làm lễ Đạo giáo cầu sống thêm sau cơn bạo bệnh? Theo bạn là lý do nào?",
+                "wiki_query": "Gilded Statue of Wu Zetian in Huangze Temple",
+            },
+        ],
+    },
     "kiem_cau_tien_vn": {
         "mode": "history_vn",
         "aspect": "9:16",
