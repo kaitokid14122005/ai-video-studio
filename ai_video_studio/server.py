@@ -34,6 +34,53 @@ JOBS = {}  # job_id -> {status, message, percent, result, error}
 # 1. BUILT-IN VIRAL PRESETS (Works immediately even without API key!)
 # =====================================================================
 PRESET_SCRIPTS = {
+    "kiem_cau_tien_vn": {
+        "mode": "history_vn",
+        "aspect": "9:16",
+        "voice": "vi-VN-NamMinhNeural",
+        "speed_pct": 12,
+        "slug": "Kiem_Viet_Vuong_Cau_Tien_Short",
+        "title": "Kiếm Việt Vương Câu Tiễn: Vì sao chôn 2.500 năm dưới bùn vẫn sắc bén không gỉ? #Shorts",
+        "description": (
+            "Năm 1965 tại Giang Lăng (Hồ Bắc), các nhà khảo cổ khai quật mộ cổ Vọng Sơn số 1 ngập nước ngầm và rút ra một thanh kiếm đồng "
+            "khiến cả thế giới sửng sốt: sau hơn 2.400 năm, lưỡi kiếm vẫn sáng loáng không một vết gỉ và chém ngọt đứt đôi chồng hơn 20 tờ giấy!\n\n"
+            "8 chữ cổ 'Điểu trùng thư' xác nhận đây là báu vật của Việt Vương Câu Tiễn. Phân tích từ Đại học Phúc Đán phát hiện kỹ thuật đúc hai hợp kim "
+            "(sống kiếm nhiều đồng dẻo dai, lưỡi nhiều thiếc siêu cứng) cùng lớp lưu huỳnh chống ăn mòn. "
+            "Theo bạn, đó là bí thuật luyện kim đã thất truyền của nước Việt hay nhờ chiếc vỏ gỗ sơn mài kín khí dưới bùn sâu? Bình luận ngay nhé!\n\n"
+            "#VietVuongCauTien #BiAnLichSu #KhaoCo #CoVatTrungHoa #LichSuTrungQuoc #Shorts"
+        ),
+        "tags": (
+            "kiếm việt vương câu tiễn, việt vương câu tiễn, thanh kiếm 2500 năm không gỉ, bảo tàng hồ bắc, "
+            "cổ vật trung quốc, bí ẩn lịch sử trung quốc, khảo cổ học, nếm mật nằm gai, những điều bí ẩn, giải mã cổ đại"
+        ),
+        "scenes": [
+            {
+                "hook": "CHÔN 2.500 NĂM VẪN KHÔNG GỈ?",
+                "narration": "Năm 1965 tại Hồ Bắc, các nhà khảo cổ rút một thanh kiếm đồng ra khỏi ngôi mộ ngập nước bùn suốt hai nghìn bốn trăm năm và chết lặng.",
+                "wiki_query": "Sword of Goujian",
+            },
+            {
+                "hook": "",
+                "narration": "Lưỡi kiếm không một vết gỉ sét, vẫn sáng loáng và sắc bén tới mức làm đứt tay nhà khảo cổ, rồi chém ngọt đứt đôi chồng hơn hai mươi tờ giấy.",
+                "wiki_query": "Sword of Goujian Hubei Provincial Museum 03",
+            },
+            {
+                "hook": "",
+                "narration": "Ngay dưới chuôi nạm ngọc lam là tám chữ vàng cổ xác nhận chủ nhân: Việt Vương Câu Tiễn, vị vua nổi tiếng với điển tích nếm mật nằm gai.",
+                "wiki_query": "Sword of Goujian Hubei Provincial Museum 08",
+            },
+            {
+                "hook": "",
+                "narration": "Phân tích từ Đại học Phúc Đán cho thấy sống kiếm nhiều đồng để dẻo dai, rìa lưỡi nhiều thiếc để siêu cứng, kèm một lớp hợp chất lưu huỳnh chống ăn mòn kỳ lạ.",
+                "wiki_query": "Sword of Goujian Hubei Provincial Museum 10",
+            },
+            {
+                "hook": "",
+                "narration": "Theo bạn, lớp chống gỉ đó là bí thuật luyện kim đã thất truyền của nước Việt, hay chỉ nhờ chiếc vỏ gỗ sơn mài kín khí dưới bùn sâu? Bình luận ngay nhé!",
+                "wiki_query": "Sword of Goujian Hubei Provincial Museum 02",
+            },
+        ],
+    },
     "tao_thao_72_mo_vn": {
         "mode": "history_vn",
         "aspect": "9:16",
