@@ -79,14 +79,47 @@ def generate_mystery_bgm_wav(out_wav_path, duration_sec, sample_rate=24000):
 # 2. VOICEOVER GENERATION (Edge-TTS + Windows Offline SAPI Fallback)
 # =====================================================================
 async def _tts_save(text, voice, rate_str, out_mp3):
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             comm = edge_tts.Communicate(text, voice, rate=rate_str)
             await comm.save(out_mp3)
-            if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 200:
+            if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 400:
                 return True
         except Exception:
-            await asyncio.sleep(0.8)
+            await asyncio.sleep(1.5 * (attempt + 1))
+    return False
+
+
+def _google_vi_tts_fallback(text, out_mp3):
+    """100% Vietnamese fallback via Google Translate TTS if Edge WebSocket drops."""
+    import urllib.parse
+    import urllib.request
+
+    # Split into <=180-char chunks at punctuation/spaces
+    words = text.split()
+    chunks, cur = [], ""
+    for w in words:
+        cand = (cur + " " + w).strip()
+        if len(cand) <= 175:
+            cur = cand
+        else:
+            if cur:
+                chunks.append(cur)
+            cur = w
+    if cur:
+        chunks.append(cur)
+
+    mp3_bytes = bytearray()
+    for ch in chunks:
+        q = urllib.parse.quote(ch)
+        url = f"https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            mp3_bytes.extend(resp.read())
+    if len(mp3_bytes) > 400:
+        with open(out_mp3, "wb") as f:
+            f.write(mp3_bytes)
+        return True
     return False
 
 
@@ -107,6 +140,7 @@ def synthesize_scene_audios(scenes, voice, speed_pct, work_dir, progress_cb=None
     rate_str = f"{speed_pct:+d}%"
     padded_wavs = []
     durations = []
+    is_vietnamese = voice.lower().startswith("vi-")
 
     for idx, sc in enumerate(scenes):
         if progress_cb:
@@ -115,16 +149,22 @@ def synthesize_scene_audios(scenes, voice, speed_pct, work_dir, progress_cb=None
         raw_mp3 = os.path.join(work_dir, f"raw_{idx:02d}.mp3")
         ok = asyncio.run(_tts_save(text, voice, rate_str, raw_mp3))
         if not ok:
-            raw_wav = os.path.join(work_dir, f"raw_{idx:02d}.wav")
-            safe_txt = text.replace('"', "'")
-            ps = (
-                "Add-Type -AssemblyName System.Speech; "
-                "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
-                f"$s.SetOutputToWaveFile('{raw_wav}'); "
-                f"$s.Speak(\"{safe_txt}\"); $s.Dispose()"
-            )
-            subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
-            raw_mp3 = raw_wav
+            if is_vietnamese:
+                # NEVER fall back to English Windows SAPI (Microsoft David) for Vietnamese!
+                ok_g = _google_vi_tts_fallback(text, raw_mp3)
+                if not ok_g:
+                    raise RuntimeError(f"Mất kết nối mạng khi tạo giọng đọc tiếng Việt ở cảnh {idx + 1}. Vui lòng thử lại!")
+            else:
+                raw_wav = os.path.join(work_dir, f"raw_{idx:02d}.wav")
+                safe_txt = text.replace('"', "'")
+                ps = (
+                    "Add-Type -AssemblyName System.Speech; "
+                    "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+                    f"$s.SetOutputToWaveFile('{raw_wav}'); "
+                    f"$s.Speak(\"{safe_txt}\"); $s.Dispose()"
+                )
+                subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
+                raw_mp3 = raw_wav
 
         d_raw = probe_duration(ff, raw_mp3)
         pad = 0.45 if idx == len(scenes) - 1 else 0.22

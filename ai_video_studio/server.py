@@ -34,6 +34,53 @@ JOBS = {}  # job_id -> {status, message, percent, result, error}
 # 1. BUILT-IN VIRAL PRESETS (Works immediately even without API key!)
 # =====================================================================
 PRESET_SCRIPTS = {
+    "tao_thao_72_mo_vn": {
+        "mode": "history_vn",
+        "aspect": "9:16",
+        "voice": "vi-VN-NamMinhNeural",
+        "speed_pct": 10,
+        "slug": "Tao_Thao_72_Mo_Gia_Short",
+        "title": "72 ngôi mộ giả của Tào Tháo: Ngôi mộ thật năm 2009 đã giải đáp được gì? #Shorts",
+        "description": (
+            "Truyền thuyết Tam Quốc kể rằng Tào Tháo cho lập tới 72 ngôi mộ giả để không kẻ trộm mộ nào tìm được thi hài. "
+            "Thế nhưng cuối năm 2009, các nhà khảo cổ đã khai quật một lăng mộ Đông Hán lớn tại Tây Cao Huyệt (An Dương, Hà Nam), "
+            "tìm thấy hài cốt người đàn ông khoảng 60 tuổi cùng thẻ đá khắc chữ 'Ngụy Vũ Vương'.\n\n"
+            "Dù xét nghiệm ADN của Đại học Phúc Đán ủng hộ giả thuyết đây là Cao Lăng thật, nhiều học giả vẫn tranh cãi vì ngôi mộ thiếu ấn tín chính thức. "
+            "Theo bạn, ngôi mộ ở An Dương thực sự là Tào Tháo hay bí ẩn 72 ngôi mộ giả vẫn chưa bị hóa giải? Bình luận ngay nhé!\n\n"
+            "#TaoThao #TamQuoc #BiAnLichSu #KhaoCo #LichSuTrungQuoc #Shorts"
+        ),
+        "tags": (
+            "tào tháo, 72 ngôi mộ giả của tào tháo, mộ tào tháo, lăng mộ tào tháo an dương, cao lăng tào tháo, "
+            "tam quốc, bí ẩn tam quốc, bí ẩn lịch sử trung quốc, khảo cổ học, những điều bí ẩn, giải mã lịch sử"
+        ),
+        "scenes": [
+            {
+                "hook": "72 NGÔI MỘ GIẢ CỦA TÀO THÁO?",
+                "narration": "Truyền thuyết kể rằng khi Tào Tháo qua đời năm 220, bảy mươi hai cỗ quan tài đã cùng lúc ra khỏi thành để đánh lừa kẻ trộm mộ.",
+                "wiki_query": "Statue of Cao Cao",
+            },
+            {
+                "hook": "",
+                "narration": "Suốt gần mười tám thế kỷ, không ai biết nắm xương thật của vị gian hùng Tam Quốc nằm ở đâu, dù chính sử ghi ông dặn chôn cất cực kỳ giản dị.",
+                "wiki_query": "Cao Cao scth",
+            },
+            {
+                "hook": "",
+                "narration": "Mãi đến cuối năm 2009, giới khảo cổ chấn động khi khai quật ngôi mộ lớn ở An Dương, Hà Nam, tìm thấy hộp sọ đàn ông khoảng sáu mươi tuổi.",
+                "wiki_query": "20250913 Gao Mausoleum of Cao Cao 05",
+            },
+            {
+                "hook": "",
+                "narration": "Cạnh đó là thẻ đá khắc chữ Ngụy Vũ Vương và xét nghiệm ADN từ Đại học Phúc Đán khớp với hậu duệ họ Tào, nhưng nhiều học giả vẫn nghi ngờ vì mộ thiếu ấn tín.",
+                "wiki_query": "20250913 Gao Mausoleum of Cao Cao 02",
+            },
+            {
+                "hook": "",
+                "narration": "Theo bạn, ngôi mộ ở An Dương thực sự là Tào Tháo, hay bảy mươi hai ngôi mộ giả vẫn chưa bị hóa giải? Bình luận ngay nhé!",
+                "wiki_query": "20250913 Gao Mausoleum of Cao Cao 01",
+            },
+        ],
+    },
     "ho_citadel_vn": {
         "mode": "history_vn",
         "aspect": "9:16",
@@ -214,9 +261,9 @@ def search_wikimedia_images(query, limit=4):
         "action": "query",
         "format": "json",
         "generator": "search",
-        "gsrsearch": f"filetype:bitmap {query}",
+        "gsrsearch": query,
         "gsrnamespace": "6",
-        "gsrlimit": "10",
+        "gsrlimit": "12",
         "prop": "imageinfo",
         "iiprop": "url|mime|size",
         "iiurlwidth": "1280",
@@ -240,9 +287,10 @@ def search_wikimedia_images(query, limit=4):
     except Exception:
         pass
 
-    # 2) Fallback: Wikipedia article pageimages (vi & en)
+    # 2) Fallback: Wikipedia article pageimages (en first, vi only if query has non-ASCII Vietnamese)
     if len(candidates) < limit:
-        for lang in ("vi", "en"):
+        langs = ("vi", "en") if any(ord(ch) > 127 for ch in query) else ("en",)
+        for lang in langs:
             p2 = urllib.parse.urlencode({
                 "action": "query",
                 "format": "json",
