@@ -11,8 +11,8 @@ import edge_tts
 import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-OUTPUT_DIR = r"d:\AI_Videos_Output"
-TEMP_ROOT = r"d:\AI_Videos_Output\_temp"
+OUTPUT_DIR = r"F:\YouTube_AI_Projects\AI_Videos_Output"
+TEMP_ROOT = r"F:\YouTube_AI_Projects\AI_Videos_Output\_temp"
 
 FONT_SAN_BOLD = r"C:\Windows\Fonts\segoeuib.ttf"
 if not os.path.exists(FONT_SAN_BOLD):
